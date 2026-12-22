@@ -157,14 +157,31 @@ function readStored<T>(key: string, fallback: T): T {
 }
 
 export function CommerceProvider({ children }: { children: ReactNode }) {
-  const [wishlist, setWishlist] = useState<string[]>(() => readStored('sac-wishlist', []))
-  const [cart, setCart] = useState<CartItem[]>(() => readStored('sac-cart', []))
+  const [wishlist, setWishlist] = useState<string[]>([])
+  const [cart, setCart] = useState<CartItem[]>([])
+  const [loaded, setLoaded] = useState(false)
   const [prescriptions, setPrescriptions] = useState<Record<string, PrivatePrescription>>({})
   const [checkoutDraft, setCheckoutDraft] = useState<CommerceValue['checkoutDraft']>(null)
 
-  useEffect(() => window.localStorage.setItem('sac-wishlist', JSON.stringify(wishlist)), [wishlist])
-  useEffect(() => window.localStorage.setItem('sac-cart', JSON.stringify(cart)), [cart])
+  // 1. Load saved data once, after hydration
+  useEffect(() => {
+    setWishlist(readStored('sac-wishlist', []))
+    setCart(readStored('sac-cart', []))
+    setLoaded(true)
+  }, [])
 
+  // 2. Save only after loading, so the empty first state never overwrites saved data
+  useEffect(() => {
+    if (!loaded) return
+    try { window.localStorage.setItem('sac-wishlist', JSON.stringify(wishlist)) } catch {}
+  }, [wishlist, loaded])
+
+  useEffect(() => {
+    if (!loaded) return
+    try { window.localStorage.setItem('sac-cart', JSON.stringify(cart)) } catch {}
+  }, [cart, loaded])
+
+  // 3. Keep other browser tabs in sync
   useEffect(() => {
     const sync = (event: StorageEvent) => {
       if (event.key === 'sac-wishlist') setWishlist(readStored('sac-wishlist', []))
