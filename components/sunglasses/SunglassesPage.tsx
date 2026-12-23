@@ -96,7 +96,7 @@ export function SunglassesCollectionPage() {
     </main>
   )
 }
-// Checking for comment change nothing to check here, 
+// Checking for branch change nothing to check here, 
 const enquiryOptions = [
   ['Bulk / Wholesale Order', 'Ordering sunglasses in larger quantities.'],
   ['Custom Branding', 'Add your own brand logo or identity.'],
