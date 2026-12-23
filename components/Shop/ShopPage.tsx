@@ -210,19 +210,19 @@ function StoreSection() {
   )
 }
 
-function ReviewsSection() {
-  return (
-    <section className="reviews-section">
-      <ShopHeading eyebrow="Customer stories" title="Words That Matter." copy="Real experiences from our customers." />
-      <div className="reviews-empty reveal">
-        <span>“</span>
-        <h3>Verified stories, shared honestly.</h3>
-        <p>Customer reviews will be published here when verified review content is connected. No placeholder ratings or testimonials have been fabricated.</p>
-        <i />
-      </div>
-    </section>
-  )
-}
+// function ReviewsSection() {
+//   return (
+//     <section className="reviews-section">
+//       <ShopHeading eyebrow="Customer stories" title="Words That Matter." copy="Real experiences from our customers." />
+//       <div className="reviews-empty reveal">
+//         <span>“</span>
+//         <h3>Verified stories, shared honestly.</h3>
+//         <p>Customer reviews will be published here when verified review content is connected. No placeholder ratings or testimonials have been fabricated.</p>
+//         <i />
+//       </div>
+//     </section>
+//   )
+// }
 
 export default function ShopPage() {
   return (
@@ -233,7 +233,7 @@ export default function ShopPage() {
       <Collection />
       <CampaignSection />
       <StoreSection />
-      <ReviewsSection />
+      {/* <ReviewsSection /> */}
       <div id="shop-footer" />
     </main>
   )
