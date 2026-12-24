@@ -36,7 +36,8 @@ function MobileMenu({ open, onClose, onAccount, onHomePage }: { open: boolean; o
   return (
     <>
       <button className={`drawer-scrim ${open ? 'is-open' : ''}`} onClick={onClose} aria-label="Close menu" tabIndex={open ? 0 : -1} />
-      <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+      {/* <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}> */}
+      <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} inert={!open}>
         <div className="drawer-head">
           <Logo />
           <button className="icon-btn" onClick={onClose} aria-label="Close menu"><Icon name="close" size={24} /></button>
