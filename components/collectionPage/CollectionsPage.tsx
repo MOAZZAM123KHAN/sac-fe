@@ -102,7 +102,7 @@ export default function CollectionsPage() {
         <div>{allProducts.slice(0, 8).map((product) => <ProductCard product={product} key={product.id} />)}</div>
       </section>
 
-      <section className="collection-face-guide">
+      {/* <section className="collection-face-guide">
         <div className="face-guide-intro"><p className="eyebrow eyebrow--dark">A guide, not a rule</p><h2>The Perfect Frame Starts With You.</h2><p>Every face is unique. Find the frames that complement yours.</p></div>
         <div className="face-guide-selector">{(Object.keys(faceGuides) as (keyof typeof faceGuides)[]).map((item) => <button className={face === item ? 'is-active' : ''} onClick={() => setFace(item)} key={item}><span className={`face-outline face-outline--${item.toLowerCase()}`} /><b>{item}</b></button>)}</div>
         <article>
@@ -110,7 +110,7 @@ export default function CollectionsPage() {
           <div>{faceGuides[face].shapes.map((shape) => <Link href={`/eyeglasses?shape=${encodeURIComponent(shape)}`} key={shape}>{shape}</Link>)}</div>
           <Link className="button button--gold" href={`/eyeglasses?shape=${encodeURIComponent(faceGuides[face].shapes[0])}`}>Find my frame</Link>
         </article>
-      </section>
+      </section> */}
 
       <section className="collection-bulk">
         <div><img src="/images/about/sac-details.png" alt="A curated arrangement of eyewear frames" /></div>

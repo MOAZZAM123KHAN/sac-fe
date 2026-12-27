@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react'
+import { FormEvent, ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { HeaderCommercePanels, type HeaderPanel } from '@/components/commerce/HeaderCommerce'
@@ -36,7 +36,8 @@ function MobileMenu({ open, onClose, onAccount, onHomePage }: { open: boolean; o
   return (
     <>
       <button className={`drawer-scrim ${open ? 'is-open' : ''}`} onClick={onClose} aria-label="Close menu" tabIndex={open ? 0 : -1} />
-      <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+      {/* <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} aria-hidden={!open}> */}
+      <aside className={`mobile-drawer ${open ? 'is-open' : ''}`} inert={!open}>
         <div className="drawer-head">
           <Logo />
           <button className="icon-btn" onClick={onClose} aria-label="Close menu"><Icon name="close" size={24} /></button>
@@ -197,7 +198,26 @@ function FloatingActions() {
   )
 }
 
-export default function SiteLayout({ children }: { children: ReactNode }) {
+// export default function SiteLayout({ children }: { children: ReactNode }) {
+//   const pathname = usePathname()
+
+//   useEffect(() => {
+//     window.scrollTo(0, 0)
+//   }, [pathname])
+
+//   return (
+//     <>
+//       <RevealObserver />
+//       <AnnouncementBar />
+//       <Navbar />
+//       {children}
+//       {pathname === '/' && <FloatingActions />}
+//       <Footer />
+//     </>
+//   )
+// }
+
+function SiteLayoutContent({ children }: { children: ReactNode }) {
   const pathname = usePathname()
 
   useEffect(() => {
@@ -213,5 +233,13 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       {pathname === '/' && <FloatingActions />}
       <Footer />
     </>
+  )
+}
+
+export default function SiteLayout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={null}>
+      <SiteLayoutContent>{children}</SiteLayoutContent>
+    </Suspense>
   )
 }
